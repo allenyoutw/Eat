@@ -1298,6 +1298,259 @@ body.in-hub .standalone-nav {
   flex-wrap: wrap;
 }
 
+  
+
+  
+
+  
+/* Collapsible Filter Drawer & Compact Mobile Layout */
+/* MOBILE_COLLAPSE_CSS_START */
+.search-top-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.search-top-line .search-box {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.btn-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 42px;
+  padding: 0 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+.btn-filter-toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.controls-wrapper:not(.filters-collapsed) .btn-filter-toggle {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--surface-soft);
+}
+.btn-filter-toggle.has-active {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #FFFFFF !important;
+}
+.ft-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #FFFFFF;
+  color: var(--primary);
+}
+.ft-chevron {
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+.controls-wrapper:not(.filters-collapsed) .ft-chevron {
+  transform: rotate(180deg);
+}
+.mobile-count-pill {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 9px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.controls-wrapper.filters-collapsed .mobile-count-pill {
+  display: inline-flex;
+}
+.filters-drawer {
+  width: 100%;
+  margin-top: 10px;
+}
+.controls-wrapper.filters-collapsed .filters-drawer {
+  display: none;
+}
+.controls-wrapper.filters-collapsed {
+  padding: 8px 0;
+}
+.controls-wrapper.filters-collapsed .search-row {
+  margin-bottom: 0;
+}
+.filters-drawer .select-group {
+  margin-bottom: 10px;
+}
+.drawer-footer-bar {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .container {
+    padding: 0 12px;
+  }
+  .hero {
+    padding: 16px 0 14px;
+  }
+  .hero h1 {
+    font-size: 22px;
+  }
+  .hero-subtitle {
+    font-size: 13px;
+  }
+  .principles-bar {
+    margin-top: 12px;
+    padding-top: 10px;
+    gap: 8px;
+  }
+  .controls-wrapper {
+    padding: 8px 0;
+  }
+  .controls-wrapper:not(.filters-collapsed) {
+    padding: 8px 0 10px;
+  }
+  .search-row {
+    margin-bottom: 0;
+    gap: 0;
+  }
+  .search-box input {
+    height: 38px;
+    padding: 7px 32px 7px 34px;
+    font-size: 13.5px;
+    border-radius: 10px;
+  }
+  .search-icon {
+    left: 11px;
+    font-size: 14px;
+  }
+  .btn-filter-toggle {
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+  }
+  .mobile-count-pill {
+    height: 38px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .filters-drawer {
+    margin-top: 8px;
+    max-height: 58dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 2px;
+  }
+  .filters-drawer .select-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .control-select {
+    width: 100%;
+    padding: 5px 8px;
+    font-size: 12px;
+    border-radius: 9px;
+  }
+  .control-select select {
+    min-width: 0;
+    flex: 1;
+    font-size: 12px;
+  }
+  .view-toggle {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .category-bar {
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+  }
+  .quick-filter-row {
+    gap: 6px;
+  }
+  .filter-chip {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .results-summary {
+    display: none;
+  }
+  .drawer-footer-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .btn-drawer-done {
+    flex: 1;
+    border: none;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn-drawer-reset {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .standalone-nav-inner {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .standalone-nav strong {
+    display: none;
+  }
+  .standalone-nav-links {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: space-between;
+  }
+  .snav-link {
+    font-size: 11.5px;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+}
+/* MOBILE_COLLAPSE_CSS_END */
+
   </style>
 </head>
 <body>
@@ -1364,11 +1617,11 @@ body.in-hub .standalone-nav {
   </header>
 
   <!-- Sticky Controls -->
-  <section class="controls-wrapper" id="controls-section">
+  <section class="controls-wrapper filters-collapsed" id="controls-section">
     <div class="container">
-      <!-- Search + Sort + View Row -->
       <div class="search-row">
-        <div class="search-box">
+        <div class="search-top-line">
+          <div class="search-box">
           <span class="search-icon" aria-hidden="true">🔍</span>
           <input
             type="search"
@@ -1378,8 +1631,16 @@ body.in-hub .standalone-nav {
           >
           <button id="btn-clear-search" class="btn-clear hidden" type="button" aria-label="清除搜尋">✕</button>
         </div>
+          <button id="btn-toggle-filters" class="btn-filter-toggle" type="button" aria-expanded="false" aria-controls="filters-drawer">
+            <span>🎛️ 篩選</span>
+            <span id="filter-active-badge" class="ft-badge hidden">0</span>
+            <span class="ft-chevron">▾</span>
+          </button>
+          <span class="mobile-count-pill" id="mobile-result-pill">100間</span>
+        </div>
 
-        <div class="select-group">
+        <div class="filters-drawer" id="filters-drawer">
+          <div class="select-group">
           <label class="control-select">
             <span>星等</span>
             <select id="filter-rating">
@@ -1434,13 +1695,12 @@ body.in-hub .standalone-nav {
             <button id="view-list" class="view-btn" type="button" title="精簡列表檢視">☰</button>
           </div>
         </div>
-      </div>
 
-      <!-- Category Pills -->
-      <div class="category-bar" id="category-bar" role="tablist" aria-label="店家分類"></div>
+          <!-- Category Pills -->
+          <div class="category-bar" id="category-bar" role="tablist" aria-label="店家分類"></div>
 
-      <!-- Quick Filter Toggles & Result Count -->
-      <div class="quick-filter-row">
+          <!-- Quick Filter Toggles & Result Count -->
+          <div class="quick-filter-row">
         <div class="quick-chips">
           <button class="filter-chip" data-toggle="openToday" type="button">📅 今天有開</button>
           <button class="filter-chip" data-toggle="openWeekend" type="button">🗓️ 週末有開</button>
@@ -1453,6 +1713,13 @@ body.in-hub .standalone-nav {
         <div class="results-summary">
           顯示 <strong id="result-count">100</strong> / 100 間
           <button id="btn-reset-filters" class="btn-link hidden" type="button">重設篩選</button>
+        </div>
+      </div>
+
+          <div class="drawer-footer-bar">
+            <button id="btn-drawer-reset" class="btn-drawer-reset hidden" type="button">重設</button>
+            <button id="btn-drawer-done" class="btn-drawer-done" type="button">套用並收合（顯示 <strong id="drawer-result-count">100</strong> 間）▴</button>
+          </div>
         </div>
       </div>
     </div>
@@ -4847,6 +5114,7 @@ RESTAURANTS.forEach((r) => {
     const list = getFilteredRestaurants();
     els.resultCount.textContent = String(list.length);
     els.btnResetFilters.classList.toggle("hidden", !hasActiveFilters());
+    if (typeof syncDrawerMetaUI === 'function') syncDrawerMetaUI(list.length);
     els.grid.classList.toggle("list-view", state.view === "list");
 
     if (list.length === 0) {
@@ -5232,6 +5500,69 @@ RESTAURANTS.forEach((r) => {
       }
     });
   }
+
+
+  /* MOBILE_COLLAPSE_JS_START */
+  const controlsSectionEl = document.getElementById("controls-section");
+  const btnToggleFiltersEl = document.getElementById("btn-toggle-filters");
+  const filterActiveBadgeEl = document.getElementById("filter-active-badge");
+  const mobileResultPillEl = document.getElementById("mobile-result-pill");
+  const drawerResultCountEl = document.getElementById("drawer-result-count");
+  const btnDrawerDoneEl = document.getElementById("btn-drawer-done");
+  const btnDrawerResetEl = document.getElementById("btn-drawer-reset");
+  let filtersExpanded = (typeof window !== "undefined" && typeof window.innerWidth === "number") ? window.innerWidth > 780 : false;
+
+  function countActiveDrawerFilters() {
+    let n = 0;
+    if (state.category !== "all") n++;
+    if (state.walkMax !== "all") n++;
+    if (state.priceMax !== "all") n++;
+    if (state.ratingMin !== "all") n++;
+    Object.values(state.toggles).forEach((v) => { if (v) n++; });
+    return n;
+  }
+
+  function syncFiltersCollapsedUI() {
+    if (!controlsSectionEl || !btnToggleFiltersEl) return;
+    controlsSectionEl.classList.toggle("filters-collapsed", !filtersExpanded);
+    if (typeof btnToggleFiltersEl.setAttribute === "function") {
+      btnToggleFiltersEl.setAttribute("aria-expanded", String(filtersExpanded));
+    }
+  }
+
+  function syncDrawerMetaUI(count) {
+    const activeDrawerCnt = countActiveDrawerFilters();
+    if (mobileResultPillEl) mobileResultPillEl.textContent = `${count}間`;
+    if (drawerResultCountEl) drawerResultCountEl.textContent = String(count);
+    if (filterActiveBadgeEl) {
+      filterActiveBadgeEl.textContent = String(activeDrawerCnt);
+      filterActiveBadgeEl.classList.toggle("hidden", activeDrawerCnt === 0);
+    }
+    if (btnToggleFiltersEl) {
+      btnToggleFiltersEl.classList.toggle("has-active", activeDrawerCnt > 0);
+    }
+    if (btnDrawerResetEl) {
+      btnDrawerResetEl.classList.toggle("hidden", !hasActiveFilters());
+    }
+  }
+
+  if (btnToggleFiltersEl) {
+    btnToggleFiltersEl.addEventListener("click", () => {
+      filtersExpanded = !filtersExpanded;
+      syncFiltersCollapsedUI();
+    });
+  }
+  if (btnDrawerDoneEl) {
+    btnDrawerDoneEl.addEventListener("click", () => {
+      filtersExpanded = false;
+      syncFiltersCollapsedUI();
+    });
+  }
+  if (btnDrawerResetEl) {
+    btnDrawerResetEl.addEventListener("click", resetAllFilters);
+  }
+  syncFiltersCollapsedUI();
+  /* MOBILE_COLLAPSE_JS_END */
 
   buildCategoryBar();
   updateProgressUI();
