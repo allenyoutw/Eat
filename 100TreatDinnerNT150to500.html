@@ -1531,22 +1531,40 @@ body.in-hub .standalone-nav {
     white-space: nowrap;
   }
   .standalone-nav-inner {
-    padding: 6px 10px;
-    gap: 6px;
+    padding: 6px 8px;
+    gap: 0;
   }
-  .standalone-nav strong {
+  .standalone-nav strong,
+  .snav-home,
+  .snav-sub {
     display: none;
   }
   .standalone-nav-links {
     width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
   }
   .snav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     font-size: 11.5px;
-    padding: 4px 8px;
+    font-weight: 700;
+    padding: 6px 2px;
+    border-radius: 8px;
     white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .snav-link {
+    font-size: 10.5px;
   }
 }
 /* MOBILE_COLLAPSE_CSS_END */
@@ -1559,11 +1577,11 @@ body.in-hub .standalone-nav {
     <div class="standalone-nav-inner">
       <strong>🍽️ 松山區美食指南</strong>
       <div class="standalone-nav-links">
-        <a class="snav-link" href="index.html">🏠 整合主頁</a>
-        <a class="snav-link" href="100EatBelowNT150.html">🥗 健康晚餐 ≤$150</a>
-        <a class="snav-link" href="100SnacksBelowNT150.html">🍡 甜點小吃 ≤$150</a>
-        <a class="snav-link active" href="100TreatDinnerNT150to500.html">🍷 犒賞晚餐 $150–500</a>
-        <a class="snav-link" href="100Brunch.html">🥐 早午餐 Brunch</a>
+        <a class="snav-link snav-home" href="index.html">🏠 整合主頁</a>
+        <a class="snav-link" href="100Brunch.html">🥐 早午餐<span class="snav-sub"> 含中餐·手搖</span></a>
+        <a class="snav-link" href="100EatBelowNT150.html">🥗 健康晚餐<span class="snav-sub"> ≤$150</span></a>
+        <a class="snav-link" href="100SnacksBelowNT150.html">🍡 甜點小吃<span class="snav-sub"> ≤$150</span></a>
+        <a class="snav-link active" href="100TreatDinnerNT150to500.html">🍷 犒賞晚餐<span class="snav-sub"> $150–500</span></a>
       </div>
     </div>
   </nav>

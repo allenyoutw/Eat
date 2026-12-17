@@ -212,13 +212,16 @@
       }
       .hub-tabs {
         width: 100%;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         padding: 3px;
         border-radius: 10px;
         gap: 3px;
+        overflow: hidden;
       }
       .hub-tab {
-        flex: 1 1 0;
+        width: 100%;
+        min-width: 0;
         justify-content: center;
         padding: 6px 2px;
         font-size: 11.5px;
@@ -227,6 +230,11 @@
       }
       .hub-tab .price-sub {
         display: none;
+      }
+    }
+    @media (max-width: 360px) {
+      .hub-tab {
+        font-size: 10.5px;
       }
     }
   </style>
@@ -241,7 +249,11 @@
         </div>
 
         <nav class="hub-tabs" role="tablist" aria-label="切換松山區美食清單">
-          <button class="hub-tab active" data-tab="healthy" role="tab" aria-selected="true" type="button">
+          <button class="hub-tab active" data-tab="brunch" role="tab" aria-selected="true" type="button">
+            <span>🥐 早午餐</span>
+            <span class="price-sub">含中餐·手搖</span>
+          </button>
+          <button class="hub-tab" data-tab="healthy" role="tab" aria-selected="false" type="button">
             <span>🥗 健康晚餐</span>
             <span class="price-sub">≤ $150</span>
           </button>
@@ -253,25 +265,21 @@
             <span>🍷 犒賞晚餐</span>
             <span class="price-sub">$150–500</span>
           </button>
-          <button class="hub-tab" data-tab="brunch" role="tab" aria-selected="false" type="button">
-            <span>🥐 早午餐</span>
-            <span class="price-sub">含中餐·手搖</span>
-          </button>
         </nav>
 
-        <a id="standalone-link" class="hub-open-standalone" href="100EatBelowNT150.html" target="_blank" rel="noopener noreferrer">↗ 單頁開啟</a>
+        <a id="standalone-link" class="hub-open-standalone" href="100Brunch.html" target="_blank" rel="noopener noreferrer">↗ 單頁開啟</a>
       </div>
     </header>
 
     <main class="hub-stage" id="hub-stage">
       <div id="loading-banner" class="loading-banner">
         <div class="spinner"></div>
-        <span id="loading-text">正在載入 100 間實拍美食清單…</span>
+        <span id="loading-text">正在載入早午餐・中餐・手搖飲 145 間實拍清單…</span>
       </div>
-      <iframe id="frame-healthy" class="guide-frame active" title="松山區 150 元以下健康晚餐指南"></iframe>
+      <iframe id="frame-brunch" class="guide-frame active" title="松山區 145 間早午餐・上班族中餐・手搖飲指南"></iframe>
+      <iframe id="frame-healthy" class="guide-frame" title="松山區 150 元以下健康晚餐指南"></iframe>
       <iframe id="frame-snacks" class="guide-frame" title="松山區 150 元以下甜點和小吃指南"></iframe>
       <iframe id="frame-treat" class="guide-frame" title="松山區 150～500 元犒賞晚餐指南"></iframe>
-      <iframe id="frame-brunch" class="guide-frame" title="松山區 145 間早午餐・上班族中餐・手搖飲指南"></iframe>
     </main>
   </div>
 
@@ -311,7 +319,7 @@
       const standaloneLink = document.getElementById("standalone-link");
       const loadingBanner = document.getElementById("loading-banner");
       const loadingText = document.getElementById("loading-text");
-      let currentKey = "healthy";
+      let currentKey = "brunch";
 
       Object.entries(frames).forEach(([key, fr]) => {
         fr.addEventListener("load", () => {
@@ -325,7 +333,7 @@
       });
 
       function switchTab(key, updateHash = true) {
-        if (!GUIDES[key]) key = "healthy";
+        if (!GUIDES[key]) key = "brunch";
         currentKey = key;
         const cfg = GUIDES[key];
 
@@ -370,7 +378,7 @@
       });
 
       const initialHash = window.location.hash.replace("#", "").toLowerCase();
-      switchTab(GUIDES[initialHash] ? initialHash : "healthy", false);
+      switchTab(GUIDES[initialHash] ? initialHash : "brunch", false);
     })();
   </script>
 </body>
