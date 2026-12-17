@@ -1846,6 +1846,20 @@ body.in-hub .standalone-nav {
   <script>
 const CATEGORIES = [
   {
+    "id": "office-lunch",
+    "name": "午餐上班族・午間快選便當麵食簡餐・步行15分內",
+    "shortName": "午餐上班族",
+    "emoji": "🍱",
+    "color": "#047857"
+  },
+  {
+    "id": "boba-drinks",
+    "name": "手搖飲・上班族人氣鮮奶茶純茶果茶・步行15分內",
+    "shortName": "手搖飲",
+    "emoji": "🧋",
+    "color": "#7C3AED"
+  },
+  {
     "id": "cafe-platter",
     "name": "質感早午餐盤・澳式歐陸早午餐",
     "shortName": "早午餐盤",
@@ -1907,20 +1921,6 @@ const CATEGORIES = [
     "shortName": "中式早點",
     "emoji": "🥟",
     "color": "#2563EB"
-  },
-  {
-    "id": "office-lunch",
-    "name": "上班族午間快選・便當麵食簡餐・步行15分內",
-    "shortName": "上班族中餐",
-    "emoji": "🍱",
-    "color": "#047857"
-  },
-  {
-    "id": "boba-drinks",
-    "name": "上班族人氣手搖飲・鮮奶茶純茶果茶・步行15分內",
-    "shortName": "手搖飲品",
-    "emoji": "🧋",
-    "color": "#7C3AED"
   }
 ];
 
@@ -6406,15 +6406,18 @@ RESTAURANTS.forEach((r) => {
 
   function buildCategoryBar() {
     const counts = {};
+    let openAt6Count = 0;
     RESTAURANTS.forEach((r) => {
       counts[r.category] = (counts[r.category] || 0) + 1;
+      if (isOpenAt6(r)) openAt6Count += 1;
     });
 
     const buttons = [
-      `<button class="cat-pill active" data-cat="all" type="button">✨ 全部類別 <span class="count">${RESTAURANTS.length}</span></button>`,
+      `<button class="cat-pill active" data-cat="all" role="tab" aria-selected="true" type="button">✨ 全部類別 <span class="count">${RESTAURANTS.length}</span></button>`,
+      `<button class="cat-pill" data-cat="open-at-6" role="tab" aria-selected="false" type="button">🌄 06:00 已開早餐 <span class="count">${openAt6Count}</span></button>`,
       ...CATEGORIES.map(
         (c) =>
-          `<button class="cat-pill" data-cat="${c.id}" type="button">${c.emoji} ${escapeHtml(c.shortName)} <span class="count">${counts[c.id] || 0}</span></button>`
+          `<button class="cat-pill" data-cat="${c.id}" role="tab" aria-selected="false" type="button">${c.emoji} ${escapeHtml(c.shortName)} <span class="count">${counts[c.id] || 0}</span></button>`
       )
     ];
     els.categoryBar.innerHTML = buttons.join("");
@@ -6424,7 +6427,9 @@ RESTAURANTS.forEach((r) => {
       if (!btn) return;
       state.category = btn.dataset.cat;
       els.categoryBar.querySelectorAll(".cat-pill").forEach((b) => {
-        b.classList.toggle("active", b.dataset.cat === state.category);
+        const isActive = b.dataset.cat === state.category;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
       });
       render();
     });
@@ -6450,7 +6455,11 @@ RESTAURANTS.forEach((r) => {
     const q = state.search.trim().toLowerCase();
 
     const filtered = RESTAURANTS.filter((r) => {
-      if (state.category !== "all" && r.category !== state.category) return false;
+      if (state.category === "open-at-6") {
+        if (!isOpenAt6(r)) return false;
+      } else if (state.category !== "all" && r.category !== state.category) {
+        return false;
+      }
       if (state.walkMax !== "all" && r.walkMin > Number(state.walkMax)) return false;
       if (!matchesStarFilter(r, state.ratingMin)) return false;
 
@@ -6762,7 +6771,9 @@ RESTAURANTS.forEach((r) => {
     els.filterRating.value = "all";
 
     els.categoryBar.querySelectorAll(".cat-pill").forEach((b) => {
-      b.classList.toggle("active", b.dataset.cat === "all");
+      const isActive = b.dataset.cat === "all";
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-selected", String(isActive));
     });
     document.querySelectorAll(".filter-chip").forEach((chip) => {
       chip.classList.remove("active");
