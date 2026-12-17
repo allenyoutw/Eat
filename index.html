@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>松山區美食地圖｜300 間嚴選餐廳與小吃</title>
+  <title>松山區美食地圖｜400 間嚴選餐廳與小吃</title>
   <!-- FOOD_ICONS_START -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -23,6 +23,7 @@
       --accent-healthy: #2D6A4F;
       --accent-snacks: #B45309;
       --accent-treat: #881337;
+      --accent-brunch: #0369A1;
       --font-sans: "PingFang TC", "Noto Sans TC", "Heiti TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -128,6 +129,11 @@
       color: #FFFFFF;
       box-shadow: 0 2px 10px rgba(136, 19, 55, 0.45);
     }
+    .hub-tab.active[data-tab="brunch"] {
+      background: var(--accent-brunch);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(3, 105, 161, 0.45);
+    }
     .hub-open-standalone {
       color: #D1D5DB;
       text-decoration: none;
@@ -209,13 +215,14 @@
         justify-content: space-between;
         padding: 3px;
         border-radius: 10px;
-        gap: 4px;
+        gap: 3px;
       }
       .hub-tab {
         flex: 1 1 0;
         justify-content: center;
-        padding: 6px 4px;
-        font-size: 12.5px;
+        padding: 6px 2px;
+        font-size: 11.5px;
+        gap: 3px;
         border-radius: 8px;
       }
       .hub-tab .price-sub {
@@ -230,7 +237,7 @@
       <div class="hub-bar-inner">
         <div class="hub-brand">
           <span>🍽️ 松山區美食指南</span>
-          <span class="hub-brand-badge">300 間實拍</span>
+          <span class="hub-brand-badge">400 間實拍</span>
         </div>
 
         <nav class="hub-tabs" role="tablist" aria-label="切換松山區美食清單">
@@ -246,6 +253,10 @@
             <span>🍷 犒賞晚餐</span>
             <span class="price-sub">$150–500</span>
           </button>
+          <button class="hub-tab" data-tab="brunch" role="tab" aria-selected="false" type="button">
+            <span>🥐 早午餐</span>
+            <span class="price-sub">Brunch</span>
+          </button>
         </nav>
 
         <a id="standalone-link" class="hub-open-standalone" href="100EatBelowNT150.html" target="_blank" rel="noopener noreferrer">↗ 單頁開啟</a>
@@ -260,6 +271,7 @@
       <iframe id="frame-healthy" class="guide-frame active" title="松山區 150 元以下健康晚餐指南"></iframe>
       <iframe id="frame-snacks" class="guide-frame" title="松山區 150 元以下甜點和小吃指南"></iframe>
       <iframe id="frame-treat" class="guide-frame" title="松山區 150～500 元犒賞晚餐指南"></iframe>
+      <iframe id="frame-brunch" class="guide-frame" title="松山區 100 間人氣早午餐 Brunch 指南"></iframe>
     </main>
   </div>
 
@@ -280,6 +292,11 @@
           file: "100TreatDinnerNT150to500.html",
           title: "松山區 150～500 元犒賞晚餐指南｜松山區美食地圖",
           label: "正在載入犒賞晚餐 100 間實拍清單…"
+        },
+        brunch: {
+          file: "100Brunch.html",
+          title: "松山區 100 間人氣早午餐 Brunch 指南｜松山區美食地圖",
+          label: "正在載入早午餐 Brunch 100 間實拍清單…"
         }
       };
 
@@ -287,7 +304,8 @@
       const frames = {
         healthy: document.getElementById("frame-healthy"),
         snacks: document.getElementById("frame-snacks"),
-        treat: document.getElementById("frame-treat")
+        treat: document.getElementById("frame-treat"),
+        brunch: document.getElementById("frame-brunch")
       };
       const tabs = Array.from(document.querySelectorAll(".hub-tab"));
       const standaloneLink = document.getElementById("standalone-link");
